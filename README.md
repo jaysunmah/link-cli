@@ -286,6 +286,15 @@ LINK_IDENTITY_COMMANDS=1 link-cli attestations request --count 10 --issuer https
 
 `attestations request` fills an Agent Attestation Token pool using Privacy Pass Blind RSA. It accepts `--count` (1–100), an optional HTTPS `--issuer`, and an optional `--access-token`. Issuer discovery and issuance endpoints must remain on the issuer's HTTPS DNS origin; redirects and IP-literal hosts are rejected.
 
+### Identity credential wallet
+
+```bash
+link-cli credentials issue
+link-cli credentials issue --key-file ~/.link/holder-key.jwk --key-type ed25519
+```
+
+`credentials issue` provisions a short-lived SD-JWT-VC bound to a locally persisted holder key. The SDK discovers the issuer's `credential_endpoint` through `/.well-known/aap-issuer`; it never assumes a fixed credential path.
+
 ### Spend request lifecycle
 
 A spend request moves through: **create** → **request approval** → **approved** (with credentials).

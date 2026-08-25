@@ -3,6 +3,7 @@ import { type CliAuthStorage, Storage, storage } from './auth/storage';
 import { createAttestationsCli } from './commands/attestations';
 import { createAuthCli } from './commands/auth';
 import { createBalancesCli } from './commands/balances';
+import { createCredentialsCli } from './commands/credentials';
 import { createDemoCli } from './commands/demo';
 import { createMppCli } from './commands/mpp';
 import { createOnboardCli } from './commands/onboard';
@@ -97,6 +98,11 @@ if (identityCommandsEnabled) {
   cli.command(
     createAttestationsCli((accessToken) =>
       factory.createAttestationsResource(accessToken),
+    ),
+  );
+  cli.command(
+    createCredentialsCli((accessToken) =>
+      factory.createCredentialsResource(accessToken),
     ),
   );
 }
