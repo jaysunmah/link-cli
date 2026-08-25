@@ -297,6 +297,15 @@ LINK_IDENTITY_COMMANDS=1 link-cli credentials issue --key-file ~/.link/holder-ke
 
 `credentials issue` provisions a short-lived SD-JWT-VC bound to a locally persisted holder key. The SDK discovers the issuer's `credential_endpoint` from issuer metadata; it never assumes a fixed credential path.
 
+### Identity-aware HTTP requests
+
+```bash
+link-cli request https://merchant.example/checkout
+link-cli request https://merchant.example/checkout --claims email,given_name
+```
+
+When the HTTPS origin returns an AAP `Identity-Presentation` challenge, `request` provisions a holder-bound credential, selects only the requested claims, validates the audience/format/trusted issuer, and retries with both the presentation and a request-specific Web Bot Auth signature. Redirects are not followed.
+
 ### Spend request lifecycle
 
 A spend request moves through: **create** → **request approval** → **approved** (with credentials).
