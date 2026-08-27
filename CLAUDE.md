@@ -135,6 +135,8 @@ Unlisted: omitted from `--help`, `--llms`, and MCP tool lists unless `LINK_IDENT
 
 ### request command
 
+Unlisted: omitted from `--help`, `--llms`, and MCP tool lists unless `LINK_IDENTITY_COMMANDS=1` (or `true`). Even when enabled, the command sets `mcp: false` so MCP clients do not see it.
+
 `request <url> [--claims "a,b,c"] [-X <method>] [-d <body>] [-H <header>]... [--key-file <path>] [--key-type ed25519|p256]` — satisfies a pre-provisioned identity-claims challenge and retries with a holder-bound presentation. HTTPS is required except for loopback development.
 
 - Recognizes a challenge only when status is 401, `WWW-Authenticate` includes `Identity-Presentation`, content type is `application/problem+json`, and the body type is `urn:aap:claims-required`.
@@ -184,4 +186,4 @@ JSON output mode (`--format json`) is **not** affected — `JSON.stringify` enco
 | `LINK_API_BASE_URL` | Override API base URL |
 | `LINK_AUTH_BASE_URL` | Override auth base URL |
 | `LINK_HTTP_PROXY` | Route all SDK requests through an HTTP proxy (requires `undici` installed) |
-| `LINK_IDENTITY_COMMANDS` | When `1` or `true`, register the unlisted `attestations` and `credentials` commands. Omitted from `--help`, `--llms`, and MCP otherwise. |
+| `LINK_IDENTITY_COMMANDS` | When `1` or `true`, register the unlisted `attestations`, `credentials`, and `request` commands. Omitted from `--help`, `--llms`, and MCP otherwise. |
